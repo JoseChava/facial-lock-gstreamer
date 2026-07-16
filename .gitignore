@@ -14,6 +14,9 @@ Makefile
 # ML models — downloaded separately, see README
 models/*.onnx
 
+# Secrets (WiFi/MQTT credentials) — copy secrets.h.example to secrets.h and fill in
+secrets.h
+
 # Editor / OS
 .vscode/
 *.swp

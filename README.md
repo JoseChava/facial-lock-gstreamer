@@ -6,7 +6,7 @@ Access is granted through facial recognition running in real time on a live vide
 
 ## Status
 
-Work in progress. Currently setting up the project structure and development environment.
+ESP32-CAM firmware complete and verified against real hardware — streaming live MJPEG over WiFi. The Linux application's GStreamer pipeline is built and running end-to-end against the live stream. Next: extracting frames into OpenCV and building the custom GStreamer plugin for face detection/recognition.
 
 ## Tech stack
 

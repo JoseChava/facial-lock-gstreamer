@@ -38,3 +38,12 @@
 - Got the pipeline running end to end against the live stream, after chasing down two issues: the tee's two branches wanted different video formats, which needed a second `videoconvert` on the debug branch to sort out and `souphttpsrc` was trying to check if the stream could be seeked, which doesn't apply to a live camera feed (fixed with `is-live=TRUE`).
 
 **Next:** pull frames from the appsink into OpenCV (`cv::Mat`), then start the custom GStreamer plugin for face detection/recognition.
+
+## 2026-08-04 — Split main.cpp, appsink frames into cv::Mat
+
+- Refactored `main.cpp`, moving the GStreamer pipeline construction (`build_pipeline`, `on_pad_added`) into `pipeline.cpp` and leaving `main.cpp` as pure orchestration: init, build the pipeline, attach the frame processor, run the bus loop, clean up. 
+- Implemented `attach_frame_processor` and the appsink `new-sample` callback in `frame_processor.cpp`. `emit-signals`, `sync=FALSE`, `max-buffers=1`, and `drop=TRUE` are set on the appsink so it always hands over the freshest frame instead of queuing behind a slower consumer. Each callback pulls the sample, maps the buffer, and wraps the raw BGR bytes into a `cv::Mat` (`CV_8UC3`) for OpenCV.
+- Documented in `DECISIONS.md` that this appsink-based integration and the custom GstElement plugin (already the long-term inference approach) aren't competing designs: appsink lets the OpenCV DNN logic get validated in isolation now, and gets carried into the plugin once that exists.
+- Full build (`main` + `pipeline` + `frame_processor`) compiles clean via CMake.
+
+**Next:** verify the frame visually via (`cv::imshow`). Continue with the implementation of YuNet + SFace for face detection and recognition.

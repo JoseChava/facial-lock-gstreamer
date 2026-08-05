@@ -1,5 +1,6 @@
 #include <gst/gst.h>
 
+#include "frame_processor.h"
 #include "pipeline.h"
 
 int main(int argc, char* argv[]) {
@@ -17,6 +18,9 @@ int main(int argc, char* argv[]) {
     g_printerr("Pipeline couldn't be built.");
     return -1;
   }
+
+  /*Attachment to get info from samples*/
+  attach_frame_processor(&data);
 
   /*State change of the pipeline to playing*/
   ret = gst_element_set_state(data.pipeline, GST_STATE_PLAYING);

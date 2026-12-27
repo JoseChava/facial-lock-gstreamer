@@ -6,7 +6,7 @@ Access is granted through facial recognition running in real time on a live vide
 
 ## Status
 
-ESP32-CAM firmware complete and verified against real hardware — streaming live MJPEG over WiFi. The Linux application's GStreamer pipeline is built and running end-to-end against the live stream. Next: extracting frames into OpenCV and building the custom GStreamer plugin for face detection/recognition.
+ESP32-CAM firmware complete and verified against real hardware — streaming live MJPEG over WiFi. The Linux application's GStreamer pipeline pulls frames into OpenCV via appsink, and YuNet face detection has been visually validated (against a webcam, as a stand-in for the ESP32-CAM). Next: validate against the real camera stream again, then move on to SFace recognition and the custom GStreamer plugin.
 
 ## Tech stack
 

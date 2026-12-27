@@ -55,7 +55,7 @@ bool build_pipeline(CustomData* data) {
   }
 
   /*Property 'location' of souphttpsrc*/
-  g_object_set(data->source, "location", "http://192.168.1.127:81/stream", "is-live", TRUE, NULL);
+  g_object_set(data->source, "location", "http://192.168.18.77:81/stream", "is-live", TRUE, NULL);
 
   /*Setting filter caps*/
   caps = gst_caps_from_string("video/x-raw, format=BGR");

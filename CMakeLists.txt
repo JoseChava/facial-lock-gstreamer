@@ -17,3 +17,4 @@ gstreamer-video-1.0)
 
 target_link_libraries(facial-lock-gstreamer PRIVATE PkgConfig::GST ${OpenCV_LIBS})
 target_include_directories(facial-lock-gstreamer PRIVATE ${OpenCV_INCLUDE_DIRS} include)
+target_compile_definitions(facial-lock-gstreamer PRIVATE MODELS_DIR="${CMAKE_SOURCE_DIR}/models")

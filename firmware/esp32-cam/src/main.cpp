@@ -4,7 +4,36 @@
 #include "camera_pins.h"
 #include "esp_camera.h"
 #include "esp_http_server.h"
+#include "esp_system.h"
 #include "secrets.h"
+
+/*Human-readable label for esp_reset_reason(), to spot brownouts in the serial log*/
+static const char* reset_reason_to_string(esp_reset_reason_t reason) {
+  switch (reason) {
+    case ESP_RST_POWERON:
+      return "power-on";
+    case ESP_RST_EXT:
+      return "external pin";
+    case ESP_RST_SW:
+      return "software reset";
+    case ESP_RST_PANIC:
+      return "exception/panic";
+    case ESP_RST_INT_WDT:
+      return "interrupt watchdog";
+    case ESP_RST_TASK_WDT:
+      return "task watchdog";
+    case ESP_RST_WDT:
+      return "other watchdog";
+    case ESP_RST_DEEPSLEEP:
+      return "deep sleep wakeup";
+    case ESP_RST_BROWNOUT:
+      return "brownout";
+    case ESP_RST_SDIO:
+      return "SDIO";
+    default:
+      return "unknown";
+  }
+}
 
 static bool init_camera() {
   camera_config_t config = {};
@@ -113,6 +142,7 @@ static void start_stream_server() {
 
 void setup() {
   Serial.begin(115200);
+  Serial.printf("Reset reason: %s\n", reset_reason_to_string(esp_reset_reason()));
 
   if (!init_camera()) {
     return;
@@ -128,8 +158,12 @@ void setup() {
   Serial.print("Stream ready at: http://");
   Serial.print(WiFi.localIP());
   Serial.println(":81/stream");
+  Serial.printf("WiFi RSSI: %d dBm\n", WiFi.RSSI());
 
   start_stream_server();
 }
 
-void loop() { delay(10000); }
+void loop() {
+  Serial.printf("WiFi RSSI: %d dBm\n", WiFi.RSSI());
+  delay(10000);
+}

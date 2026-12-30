@@ -19,6 +19,7 @@ int main(int argc, char* argv[]) {
     if (g_strcmp0(argv[1], "webcam") == 0) {
       video_source = VideoSource::WEBCAM;
     } else {
+      g_printerr("Usage: %s [webcam]\n", argv[0]);
       return -1;
     }
   }
@@ -26,7 +27,6 @@ int main(int argc, char* argv[]) {
   /*Creation and linking of elements*/
   if (!build_pipeline(&data, video_source)) {
     g_printerr("Pipeline couldn't be built.");
-    g_printerr("Usage: %s [webcam]\n", argv[0]);
     return -1;
   }
 

@@ -19,4 +19,6 @@ typedef struct CustomData {
   cv::Ptr<cv::FaceDetectorYN> face_detector;
 } CustomData;
 
-bool build_pipeline(CustomData* data);
+enum class VideoSource { WEBCAM, ESP32_CAM };
+
+bool build_pipeline(CustomData* data, VideoSource video_source);

@@ -5,7 +5,7 @@
 
 int main(int argc, char* argv[]) {
   /*Definition of the struct and elements for receiving messages from the system*/
-  CustomData data;
+  CustomData data = {};
   GstMessage* msg;
   GstBus* bus;
   GstStateChangeReturn ret;
@@ -13,8 +13,19 @@ int main(int argc, char* argv[]) {
   /*Initialization of Gstreamer*/
   gst_init(&argc, &argv);
 
+  VideoSource video_source = VideoSource::ESP32_CAM;
+
+  if (argc > 1) {
+    if (g_strcmp0(argv[1], "webcam") == 0) {
+      video_source = VideoSource::WEBCAM;
+    } else {
+      g_printerr("Usage: %s [webcam]\n", argv[0]);
+      return -1;
+    }
+  }
+
   /*Creation and linking of elements*/
-  if (!build_pipeline(&data)) {
+  if (!build_pipeline(&data, video_source)) {
     g_printerr("Pipeline couldn't be built.");
     return -1;
   }

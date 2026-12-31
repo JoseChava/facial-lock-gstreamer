@@ -21,3 +21,9 @@ secrets.h
 .vscode/
 *.swp
 .DS_Store
+
+# Python virtual environment
+.venv/
+
+# Enrolled faces (biometric data)
+data/

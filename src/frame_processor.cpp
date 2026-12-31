@@ -34,6 +34,7 @@ static GstFlowReturn new_sample(GstElement* sink, CustomData* data) {
 
   /*Declaration of the opencv frame*/
   cv::Mat frame(height, width, CV_8UC3, map.data);
+  cv::Mat frame_copy = frame.clone();
   cv::Mat faces;
   cv::Mat resized_frame;
   cv::resize(frame, resized_frame, cv::Size(320, 256));
@@ -52,14 +53,14 @@ static GstFlowReturn new_sample(GstElement* sink, CustomData* data) {
     float w = faces.at<float>(i, 2);
     float h = faces.at<float>(i, 3);
 
-    cv::rectangle(frame,
+    cv::rectangle(frame_copy,
                   cv::Rect(static_cast<int>(x * scale_x), static_cast<int>(y * scale_y),
                            static_cast<int>(w * scale_x), static_cast<int>(h * scale_y)),
                   cv::Scalar(0, 255, 0), 2);
   }
 
   /*Test to make sure the image is not altered in opencv*/
-  cv::imshow("window", frame);
+  cv::imshow("window", frame_copy);
   cv::waitKey(1);
 
   gst_buffer_unmap(buffer, &map);
